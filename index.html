@@ -1,0 +1,2065 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقارنة الهوية البصرية — 14 مقترحاً — دواك بلس</title>
+  <meta property="og:title" content="دواك بلس — مقارنة 14 مقترحاً للهوية البصرية" />
+  <meta property="og:description" content="استعرض وقارن 14 مجموعة ألوان مقترحة مع الوضع الحالي لمنصة دواك بلس وصوّت لاختيارك المفضل" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0F2942" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --studio-bg: #F3F4F6;
+      --studio-card: #FFFFFF;
+      --studio-border: #E2E5EA;
+      --studio-ink: #111827;
+      --studio-muted: #525B68;
+      --studio-primary: #0F2942;
+      --studio-primary-fg: #FFFFFF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--studio-bg);
+      color: var(--studio-ink);
+      font-family: "IBM Plex Sans Arabic", "Segoe UI", "Tahoma", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    .page-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .page-wrap {
+        padding: 20px;
+      }
+    }
+
+    .studio-card {
+      background: var(--studio-card);
+      border: 1px solid var(--studio-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .title-block {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .arabic-heading {
+      line-height: 1.32;
+      letter-spacing: 0;
+      margin: 0;
+    }
+
+    .studio-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--studio-ink);
+    }
+
+    .studio-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--studio-muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      border-radius: 12px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-bg);
+      padding: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      gap: 2px;
+    }
+
+    .toggle-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      background: transparent;
+      color: var(--studio-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+    }
+
+    .toggle-btn:hover {
+      color: var(--studio-ink);
+    }
+
+    .toggle-btn.is-active {
+      background: var(--studio-primary);
+      color: var(--studio-primary-fg);
+    }
+
+    .toggle-btn:active {
+      transform: scale(0.98);
+    }
+
+    .vp-toggle-wrap {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .vp-toggle-wrap {
+        display: inline-flex;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-bg);
+      color: var(--studio-ink);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--studio-primary);
+    }
+
+    .filter-pill.is-active {
+      background: var(--studio-primary);
+      color: var(--studio-primary-fg);
+      border-color: var(--studio-primary);
+    }
+
+    .palette-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .palette-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .palette-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-bg);
+      color: var(--studio-ink);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+    }
+
+    .palette-tab:hover {
+      border-color: var(--studio-primary);
+    }
+
+    .palette-tab.is-active {
+      background: var(--studio-primary);
+      color: var(--studio-primary-fg);
+      border-color: var(--studio-primary);
+    }
+
+    .palette-tab:active {
+      transform: scale(0.98);
+    }
+
+    .dual-dots {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dot-sm {
+      width: 11px;
+      height: 11px;
+      border-radius: 9999px;
+      display: inline-block;
+    }
+
+    .rec-tag {
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      background: rgba(217, 83, 47, 0.22);
+      color: inherit;
+    }
+
+    .decision-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .decision-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--studio-border);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-bg);
+      color: var(--studio-ink);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+
+    .action-btn:hover {
+      border-color: var(--studio-primary);
+    }
+
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+
+    .action-btn-primary {
+      background: var(--studio-primary);
+      border-color: var(--studio-primary);
+      color: var(--studio-primary-fg);
+    }
+
+    .action-btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .decision-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .decision-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--studio-ink);
+    }
+
+    .swatches-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-bg);
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease, border-color 140ms ease;
+    }
+
+    .swatch-btn:hover {
+      border-color: var(--studio-primary);
+    }
+
+    .swatch-btn:active {
+      transform: scale(0.97);
+    }
+
+    .font-mono-num {
+      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+    }
+
+    .single-view {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .preview-outer {
+      display: flex;
+      justify-content: center;
+    }
+
+    .preview-shell {
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--studio-border);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease;
+    }
+
+    .sim-header {
+      padding: 0 18px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sim-nav-links {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    @media (min-width: 768px) {
+      .sim-nav-links.is-desktop {
+        display: flex;
+      }
+    }
+
+    .sim-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 1024px) {
+      .sim-hero-grid.is-desktop {
+        grid-template-columns: 7fr 5fr;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    .sim-search-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .sim-search-form.is-desktop {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .sim-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .sim-cards-grid.is-desktop {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .sim-assets-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .sim-assets-grid.is-desktop {
+        grid-template-columns: 3fr 5fr 4fr;
+      }
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .compare-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .compare-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .compare-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-card);
+    }
+
+    .compare-open-btn {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--studio-border);
+      background: var(--studio-bg);
+      color: var(--studio-ink);
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
+    }
+
+    .compare-open-btn:hover {
+      border-color: var(--studio-primary);
+    }
+
+    .copy-toast {
+      pointer-events: none;
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      opacity: 0;
+      transition: opacity 160ms ease;
+      border-radius: 9999px;
+      background: var(--studio-ink);
+      color: #FFFFFF;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      white-space: nowrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 9999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .cat-tag {
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      background: var(--studio-bg);
+      color: var(--studio-muted);
+      border: 1px solid var(--studio-border);
+      white-space: nowrap;
+    }
+
+    .rec-badge {
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #FEF0EB;
+      color: #C2410C;
+      border: 1px solid rgba(217, 83, 47, 0.28);
+      white-space: nowrap;
+    }
+
+    .stack-xs { display: flex; flex-direction: column; gap: 6px; }
+    .stack-sm { display: flex; flex-direction: column; gap: 8px; }
+    .stack-md { display: flex; flex-direction: column; gap: 12px; }
+    .stack-lg { display: flex; flex-direction: column; gap: 16px; }
+    .stack-xl { display: flex; flex-direction: column; gap: 20px; }
+    .row-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-start-between { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Top Studio Header & Controls -->
+    <header class="studio-card">
+      <div class="header-top">
+        <div class="title-block">
+          <h1 class="arabic-heading studio-title">مقارنة الهوية البصرية — 14 مقترحاً — دواك بلس</h1>
+          <p class="studio-sub">
+            كل الـ 14 مجموعة مدمجة في رابط واحد دائم مع الوضع الحالي — افتح أي بطاقة للمعاينة الكاملة أو انسخ تصويتك مباشرة لواتساب.
+          </p>
+        </div>
+
+        <div class="controls-row">
+          <div class="toggle-group">
+            <button id="btn-mode-compare" type="button" class="toggle-btn">مقارنة الكل</button>
+            <button id="btn-mode-single" type="button" class="toggle-btn">معاينة كاملة</button>
+          </div>
+
+          <div id="viewport-toggle-wrap" class="toggle-group vp-toggle-wrap">
+            <button id="btn-vp-desktop" type="button" class="toggle-btn">شاشة واسعة</button>
+            <button id="btn-vp-mobile" type="button" class="toggle-btn">موبايل (<bdi dir="ltr">390px</bdi>)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills (Compare mode) -->
+      <div id="category-filters" class="filter-strip" role="group" aria-label="تصفية المجموعات"></div>
+
+      <!-- Palette Selector Strip (Single mode) -->
+      <div id="palette-tabs" class="palette-tabs hidden" role="tablist" aria-label="اختيار لوحة الألوان"></div>
+    </header>
+
+    <!-- Compare All Mode (default) -->
+    <section id="compare-view" class="compare-grid"></section>
+
+    <!-- Single Live Preview Mode -->
+    <main id="single-view" class="single-view hidden">
+      <section id="decision-bar" class="studio-card"></section>
+      <div class="preview-outer">
+        <div id="preview-shell" class="preview-shell">
+          <div id="preview-stage"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="copy-toast" role="status" aria-live="polite" class="copy-toast"></div>
+
+  <script>
+    const FRESHNESS_COLORS = {
+      green: { dot: '#157A54', bg: '#EAF5F0', text: '#157A54' },
+      amber: { dot: '#A15C07', bg: '#FDF4E3', text: '#A15C07' },
+      red: { dot: '#B42318', bg: '#FCECEB', text: '#B42318' }
+    };
+
+    const CATEGORY_LABELS = {
+      all: 'الكل (15)',
+      institutional: 'مؤسسي وطبي (5)',
+      sudanese: 'دافئ وسوداني (6)',
+      modern: 'حديث وجريء (3)'
+    };
+
+    const CATEGORY_TAG = {
+      baseline: 'الوضع الحالي',
+      institutional: 'مؤسسي وطبي',
+      sudanese: 'دافئ وسوداني',
+      modern: 'حديث وجريء'
+    };
+
+    const PRESETS = [
+      {
+        id: 'current',
+        category: 'baseline',
+        shortLabel: 'الحالي',
+        name: 'الحالي (للمقارنة)',
+        recommended: false,
+        verdict: 'الـ Hero (#F0F7F4) شبه مطابق للخلفية (#F7F7F5) — بهتان واضح في الشمس وعلى الشاشات العادية',
+        collision: {
+          tone: 'warn',
+          label: 'تضارب لوني مع أخضر الـ 72 ساعة'
+        },
+        canvas: '#F7F7F5',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#EFEFEB',
+        brandDeep: '#F0F7F4',
+        heroIsLight: true,
+        heroBorder: 'rgba(20, 26, 23, 0.12)',
+        heroText: '#141A17',
+        heroSubtext: '#4B5550',
+        heroEyebrow: '#0F6E56',
+        heroDot: '#0F6E56',
+        accent: '#0F6E56',
+        accentHover: '#0B5643',
+        accentSoft: '#E8F3EF',
+        accentInk: '#0F6E56',
+        warmAccent: '#0F6E56',
+        ink: '#141A17',
+        inkSecondary: '#4B5550',
+        inkMuted: '#65706B',
+        border: 'rgba(20, 26, 23, 0.10)',
+        borderStrong: 'rgba(20, 26, 23, 0.18)',
+        iconBg: '#044636',
+        iconPlus: '#3BE09B',
+        iconDStart: '#7CF0BF',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#044636',
+        posterAccent: '#3BE09B',
+        posterSub: '#9BE6C5',
+        swatches: [
+          { role: 'الـ Hero', hex: '#F0F7F4' },
+          { role: 'الأساسي', hex: '#0F6E56' },
+          { role: 'الخلفية', hex: '#F7F7F5' },
+          { role: 'الأيقونة', hex: '#044636' }
+        ]
+      },
+      {
+        id: 'nile',
+        category: 'institutional',
+        shortLabel: '1. النيل والمرجان',
+        name: '1. النيل العميق والمرجان',
+        recommended: true,
+        verdict: 'ثقة مؤسسية طبية (أزرق نيلي) مع دفء إنساني (رملي ومرجاني) بدون أي كليشيه صيدليات',
+        collision: {
+          tone: 'ok',
+          label: 'فصل كامل — أخضر الـ 72 ساعة يبرز فوراً'
+        },
+        canvas: '#F6F3ED',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#EDE8DE',
+        brandDeep: '#0F2942',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(232, 240, 248, 0.84)',
+        heroEyebrow: '#F7B7A3',
+        heroDot: '#D9532F',
+        accent: '#1459A8',
+        accentHover: '#0E4380',
+        accentSoft: '#E6EFF9',
+        accentInk: '#1459A8',
+        warmAccent: '#D9532F',
+        ink: '#101B28',
+        inkSecondary: '#435264',
+        inkMuted: '#637385',
+        border: 'rgba(16, 27, 40, 0.10)',
+        borderStrong: 'rgba(16, 27, 40, 0.18)',
+        iconBg: '#0F2942',
+        iconPlus: '#F06A43',
+        iconDStart: '#93C5FD',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#0F2942',
+        posterAccent: '#F06A43',
+        posterSub: '#A8C9EB',
+        swatches: [
+          { role: 'العميق', hex: '#0F2942' },
+          { role: 'الأساسي', hex: '#1459A8' },
+          { role: 'المرجاني', hex: '#D9532F' },
+          { role: 'الخلفية', hex: '#F6F3ED' }
+        ]
+      },
+      {
+        id: 'petrol',
+        category: 'institutional',
+        shortLabel: '2. البترولي والعنبر',
+        name: '2. البترولي والعنبر النوبي',
+        recommended: false,
+        verdict: 'يحتفظ بروح صحية هادئة مع لمسة عنبر دافئة وهوية رقمية حديثة',
+        collision: {
+          tone: 'ok',
+          label: 'فصل ممتاز — بترولي مائل للأزرق بعيد عن أخضر التوفر'
+        },
+        canvas: '#F7F5F0',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#ECE8DF',
+        brandDeep: '#0B3B49',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(227, 241, 244, 0.84)',
+        heroEyebrow: '#F7D08A',
+        heroDot: '#D98218',
+        accent: '#0E6073',
+        accentHover: '#094A59',
+        accentSoft: '#E5F2F5',
+        accentInk: '#0E6073',
+        warmAccent: '#D98218',
+        ink: '#0F2127',
+        inkSecondary: '#41575E',
+        inkMuted: '#62777E',
+        border: 'rgba(15, 33, 39, 0.10)',
+        borderStrong: 'rgba(15, 33, 39, 0.18)',
+        iconBg: '#0B3B49',
+        iconPlus: '#F2A93B',
+        iconDStart: '#7DD3DC',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#0B3B49',
+        posterAccent: '#F2A93B',
+        posterSub: '#99DCE3',
+        swatches: [
+          { role: 'العميق', hex: '#0B3B49' },
+          { role: 'الأساسي', hex: '#0E6073' },
+          { role: 'العنبر', hex: '#D98218' },
+          { role: 'الخلفية', hex: '#F7F5F0' }
+        ]
+      },
+      {
+        id: 'karkadeh',
+        category: 'sudanese',
+        shortLabel: '3. كركدي وطين النيل',
+        name: '3. كركدي وطين النيل',
+        recommended: false,
+        verdict: 'هوية سودانية جريئة بطابع إسعافي أوروبي، مستحيل تتشابه مع أي تطبيق تقليدي',
+        collision: {
+          tone: 'caution',
+          label: 'تنبيه: يتطلب فصل بصري واضح عن أحمر تحذير الـ 48–72 ساعة'
+        },
+        canvas: '#FAF7F2',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#F0EAE1',
+        brandDeep: '#1A171B',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(241, 234, 236, 0.82)',
+        heroEyebrow: '#F5C96B',
+        heroDot: '#E5A93B',
+        accent: '#9E1B3B',
+        accentHover: '#7E142E',
+        accentSoft: '#F9E8EC',
+        accentInk: '#9E1B3B',
+        warmAccent: '#E5A93B',
+        ink: '#1A171B',
+        inkSecondary: '#524B53',
+        inkMuted: '#726A73',
+        border: 'rgba(26, 23, 27, 0.10)',
+        borderStrong: 'rgba(26, 23, 27, 0.18)',
+        iconBg: '#9E1B3B',
+        iconPlus: '#FFD166',
+        iconDStart: '#F9C6D2',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#1A171B',
+        posterAccent: '#F4607E',
+        posterSub: '#E5A93B',
+        swatches: [
+          { role: 'العميق', hex: '#1A171B' },
+          { role: 'الكركدي', hex: '#9E1B3B' },
+          { role: 'الذهبي', hex: '#E5A93B' },
+          { role: 'الخلفية', hex: '#FAF7F2' }
+        ]
+      },
+      {
+        id: 'emerald_elevated',
+        category: 'sudanese',
+        shortLabel: '4. زمردي عميق',
+        name: '4. زمردي عميق مطوّر',
+        recommended: false,
+        verdict: 'يستخدم قوة بطاقة OG والشعار الحالي (#044636) داخل الموقع بدل الإهدار في الأبيض الباهت',
+        collision: {
+          tone: 'caution',
+          label: 'تضارب جزئي مع أخضر التوفر — مخفف بالـ Hero الداكن واللمسة الدافئة'
+        },
+        canvas: '#F5F3EC',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#EAE5D9',
+        brandDeep: '#044636',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(220, 240, 232, 0.84)',
+        heroEyebrow: '#9BE6C5',
+        heroDot: '#3BE09B',
+        accent: '#065A45',
+        accentHover: '#044636',
+        accentSoft: '#E3F2EC',
+        accentInk: '#065A45',
+        warmAccent: '#C86D2D',
+        ink: '#111C17',
+        inkSecondary: '#43524B',
+        inkMuted: '#617069',
+        border: 'rgba(17, 28, 23, 0.10)',
+        borderStrong: 'rgba(17, 28, 23, 0.18)',
+        iconBg: '#044636',
+        iconPlus: '#3BE09B',
+        iconDStart: '#7CF0BF',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#044636',
+        posterAccent: '#3BE09B',
+        posterSub: '#9BE6C5',
+        swatches: [
+          { role: 'الزمردي', hex: '#044636' },
+          { role: 'الأساسي', hex: '#065A45' },
+          { role: 'الطيني', hex: '#C86D2D' },
+          { role: 'الخلفية', hex: '#F5F3EC' }
+        ]
+      },
+      {
+        id: 'cobalt',
+        category: 'institutional',
+        shortLabel: '5. الكوبالت',
+        name: '5. الكوبالت السويسري',
+        recommended: false,
+        verdict: 'دقة طبية أوروبية ونقاء بصري عالي بدون أي تشويش على نتائج البحث',
+        collision: {
+          tone: 'ok',
+          label: 'فصل كامل — الأزرق النقي بعيد عن كل شارات الـ 72 ساعة'
+        },
+        canvas: '#F4F6FA',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#E6ECF5',
+        brandDeep: '#102A63',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(226, 238, 255, 0.86)',
+        heroEyebrow: '#93C5FD',
+        heroDot: '#38BDF8',
+        accent: '#1D4ED8',
+        accentHover: '#1E40AF',
+        accentSoft: '#E8F0FE',
+        accentInk: '#1D4ED8',
+        warmAccent: '#38BDF8',
+        ink: '#0F172A',
+        inkSecondary: '#3D4C63',
+        inkMuted: '#64748B',
+        border: 'rgba(15, 23, 42, 0.10)',
+        borderStrong: 'rgba(15, 23, 42, 0.18)',
+        iconBg: '#102A63',
+        iconPlus: '#38BDF8',
+        iconDStart: '#93C5FD',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#102A63',
+        posterAccent: '#38BDF8',
+        posterSub: '#BFDBFE',
+        swatches: [
+          { role: 'العميق', hex: '#102A63' },
+          { role: 'الأساسي', hex: '#1D4ED8' },
+          { role: 'السماوي', hex: '#38BDF8' },
+          { role: 'الخلفية', hex: '#F4F6FA' }
+        ]
+      },
+      {
+        id: 'plum',
+        category: 'modern',
+        shortLabel: '6. البنفسجي الملكي',
+        name: '6. البنفسجي الملكي والكهرمان',
+        recommended: false,
+        verdict: 'هوية رعاية رقمية حديثة بعمق ملكي ولمسة عسلية دافئة بعيداً عن كليشيه الصيدليات',
+        collision: {
+          tone: 'ok',
+          label: 'فصل كامل — شارات التوفر الثلاث تبرز بوضوح تام'
+        },
+        canvas: '#F8F6F2',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#EDE9E0',
+        brandDeep: '#231942',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(237, 232, 249, 0.85)',
+        heroEyebrow: '#F4C97A',
+        heroDot: '#E09F3E',
+        accent: '#5B3E96',
+        accentHover: '#462E78',
+        accentSoft: '#F0EBF9',
+        accentInk: '#5B3E96',
+        warmAccent: '#E09F3E',
+        ink: '#1C152E',
+        inkSecondary: '#4F4663',
+        inkMuted: '#6E6680',
+        border: 'rgba(28, 21, 46, 0.10)',
+        borderStrong: 'rgba(28, 21, 46, 0.18)',
+        iconBg: '#231942',
+        iconPlus: '#F4B956',
+        iconDStart: '#C9B6F0',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#231942',
+        posterAccent: '#F4B956',
+        posterSub: '#D4C4F4',
+        swatches: [
+          { role: 'العميق', hex: '#231942' },
+          { role: 'الملكي', hex: '#5B3E96' },
+          { role: 'الكهرمان', hex: '#E09F3E' },
+          { role: 'الخلفية', hex: '#F8F6F2' }
+        ]
+      },
+      {
+        id: 'graphite',
+        category: 'institutional',
+        shortLabel: '7. الفحمي التقني',
+        name: '7. الفحمي والسماوي التقني',
+        recommended: false,
+        verdict: 'طابع أداة تقنية سريعة وعملية — مثالي للقراءة السريعة ومسح الباركود',
+        collision: {
+          tone: 'ok',
+          label: 'فصل كامل — الحياد الفحمي يجعل شارات التوفر تقفز للعين'
+        },
+        canvas: '#F4F5F7',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#E6E8EC',
+        brandDeep: '#12161C',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(229, 235, 243, 0.84)',
+        heroEyebrow: '#7DD3E8',
+        heroDot: '#22C5D4',
+        accent: '#0369A1',
+        accentHover: '#075985',
+        accentSoft: '#E6F3FA',
+        accentInk: '#0369A1',
+        warmAccent: '#22C5D4',
+        ink: '#12161C',
+        inkSecondary: '#454D59',
+        inkMuted: '#667080',
+        border: 'rgba(18, 22, 28, 0.10)',
+        borderStrong: 'rgba(18, 22, 28, 0.18)',
+        iconBg: '#12161C',
+        iconPlus: '#38D4E3',
+        iconDStart: '#BAE6FD',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#12161C',
+        posterAccent: '#38D4E3',
+        posterSub: '#A5D8F3',
+        swatches: [
+          { role: 'الفحمي', hex: '#12161C' },
+          { role: 'الأساسي', hex: '#0369A1' },
+          { role: 'السماوي', hex: '#22C5D4' },
+          { role: 'الخلفية', hex: '#F4F5F7' }
+        ]
+      },
+      {
+        id: 'espresso',
+        category: 'sudanese',
+        shortLabel: '8. طمي والفيروز',
+        name: '8. طمي النيل والفيروز',
+        recommended: false,
+        verdict: 'دفء سوداني أصيل بلون القهوة وطمي النيل مع فيروزي ناصع وخلفية كتان دافئة',
+        collision: {
+          tone: 'ok',
+          label: 'فصل قوي — البني العميق مع الفيروزي بعيد عن أخضر التوفر'
+        },
+        canvas: '#F7F2EA',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#ECE3D5',
+        brandDeep: '#2C1E18',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(245, 236, 226, 0.85)',
+        heroEyebrow: '#F2C98A',
+        heroDot: '#3CD0C9',
+        accent: '#0F6D72',
+        accentHover: '#0A5458',
+        accentSoft: '#E4F3F3',
+        accentInk: '#0F6D72',
+        warmAccent: '#D98A3C',
+        ink: '#221814',
+        inkSecondary: '#574841',
+        inkMuted: '#75655D',
+        border: 'rgba(34, 24, 20, 0.10)',
+        borderStrong: 'rgba(34, 24, 20, 0.18)',
+        iconBg: '#2C1E18',
+        iconPlus: '#3CD0C9',
+        iconDStart: '#F3D3A7',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#2C1E18',
+        posterAccent: '#3CD0C9',
+        posterSub: '#F2C98A',
+        swatches: [
+          { role: 'الطمي', hex: '#2C1E18' },
+          { role: 'الفيروز', hex: '#0F6D72' },
+          { role: 'الذهبي', hex: '#D98A3C' },
+          { role: 'الكتان', hex: '#F7F2EA' }
+        ]
+      },
+      {
+        id: 'meroe',
+        category: 'sudanese',
+        shortLabel: '9. مروي',
+        name: '9. مروي (الطين النوبي والنيلي)',
+        recommended: false,
+        verdict: 'مستوحى من رمال مروي وشفق النيل الأزرق — دافئ وإنساني بدون برودة المستشفيات',
+        collision: {
+          tone: 'caution',
+          label: 'فصل كامل عن الأخضر — مع تقارب بسيط مع أصفر الـ 24–48 ساعة'
+        },
+        canvas: '#FAF5EE',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#EFE5D8',
+        brandDeep: '#1C2A3A',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(232, 239, 246, 0.85)',
+        heroEyebrow: '#F5B895',
+        heroDot: '#E88D4F',
+        accent: '#B84323',
+        accentHover: '#963419',
+        accentSoft: '#FBECE7',
+        accentInk: '#B84323',
+        warmAccent: '#E88D4F',
+        ink: '#1C242E',
+        inkSecondary: '#4C5663',
+        inkMuted: '#6B7582',
+        border: 'rgba(28, 36, 46, 0.10)',
+        borderStrong: 'rgba(28, 36, 46, 0.18)',
+        iconBg: '#1C2A3A',
+        iconPlus: '#F08A5D',
+        iconDStart: '#FAD2C0',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#1C2A3A',
+        posterAccent: '#F08A5D',
+        posterSub: '#C5D6E8',
+        swatches: [
+          { role: 'النيلي', hex: '#1C2A3A' },
+          { role: 'الطين', hex: '#B84323' },
+          { role: 'الشفق', hex: '#E88D4F' },
+          { role: 'الخلفية', hex: '#FAF5EE' }
+        ]
+      },
+      {
+        id: 'redsea',
+        category: 'sudanese',
+        shortLabel: '10. البحر الأحمر',
+        name: '10. البحر الأحمر والمرجان',
+        recommended: false,
+        verdict: 'صفاء البحر الأحمر مع لمسة مرجان دافئة — حيوية حديثة ووضوح عالٍ في النهار',
+        collision: {
+          tone: 'ok',
+          label: 'فصل ممتاز — الأزرق البحري والمرجاني لا يتضاربان مع الأخضر'
+        },
+        canvas: '#F5F7F6',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#E5ECEB',
+        brandDeep: '#062E3F',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(225, 243, 247, 0.85)',
+        heroEyebrow: '#FFA999',
+        heroDot: '#E26D5A',
+        accent: '#0A6C82',
+        accentHover: '#075263',
+        accentSoft: '#E3F3F7',
+        accentInk: '#0A6C82',
+        warmAccent: '#E26D5A',
+        ink: '#0C212A',
+        inkSecondary: '#3D5560',
+        inkMuted: '#5E7580',
+        border: 'rgba(12, 33, 42, 0.10)',
+        borderStrong: 'rgba(12, 33, 42, 0.18)',
+        iconBg: '#062E3F',
+        iconPlus: '#FF8A75',
+        iconDStart: '#7CE0E8',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#062E3F',
+        posterAccent: '#FF8A75',
+        posterSub: '#8EE3EA',
+        swatches: [
+          { role: 'العميق', hex: '#062E3F' },
+          { role: 'البحري', hex: '#0A6C82' },
+          { role: 'المرجان', hex: '#E26D5A' },
+          { role: 'الخلفية', hex: '#F5F7F6' }
+        ]
+      },
+      {
+        id: 'acacia',
+        category: 'sudanese',
+        shortLabel: '11. الصمغ العربي',
+        name: '11. الصمغ العربي والزيتوني',
+        recommended: false,
+        verdict: 'طابع صيدلاني طبيعي وقور بلون الزيتون العميق وذهب الصمغ العربي',
+        collision: {
+          tone: 'caution',
+          label: 'تباين أعمق من الأخضر الحالي — مع تقارب خفيف مع أخضر التوفر'
+        },
+        canvas: '#F7F5EE',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#EAE5D7',
+        brandDeep: '#212B22',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(235, 240, 232, 0.85)',
+        heroEyebrow: '#ECC56D',
+        heroDot: '#E8B243',
+        accent: '#4D6130',
+        accentHover: '#3B4B24',
+        accentSoft: '#EEF2E6',
+        accentInk: '#4D6130',
+        warmAccent: '#C88A1E',
+        ink: '#1C221C',
+        inkSecondary: '#4B544B',
+        inkMuted: '#6B746B',
+        border: 'rgba(28, 34, 28, 0.10)',
+        borderStrong: 'rgba(28, 34, 28, 0.18)',
+        iconBg: '#212B22',
+        iconPlus: '#E8B243',
+        iconDStart: '#D3E0B8',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#212B22',
+        posterAccent: '#E8B243',
+        posterSub: '#C7D6AE',
+        swatches: [
+          { role: 'العميق', hex: '#212B22' },
+          { role: 'الزيتوني', hex: '#4D6130' },
+          { role: 'الصمغ', hex: '#C88A1E' },
+          { role: 'الخلفية', hex: '#F7F5EE' }
+        ]
+      },
+      {
+        id: 'sapphire',
+        category: 'modern',
+        shortLabel: '12. الياقوت والليموني',
+        name: '12. الياقوت الأزرق والليموني',
+        recommended: false,
+        verdict: 'طاقة تطبيقات الفنتك الحديثة مع تباين حاد جداً (10.4:1) مثالي للاستخدام السريع',
+        collision: {
+          tone: 'ok',
+          label: 'فصل كامل على الأزرار — أعلى تباين ممكن تحت الشمس'
+        },
+        canvas: '#F5F6F9',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#E7EAF2',
+        brandDeep: '#0C1E4A',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(227, 236, 255, 0.85)',
+        heroEyebrow: '#BEF264',
+        heroDot: '#A3E635',
+        accent: '#1E3A8A',
+        accentHover: '#172554',
+        accentSoft: '#E7EEFB',
+        accentInk: '#1E3A8A',
+        warmAccent: '#A3E635',
+        ink: '#0E172B',
+        inkSecondary: '#434E66',
+        inkMuted: '#64708A',
+        border: 'rgba(14, 23, 43, 0.10)',
+        borderStrong: 'rgba(14, 23, 43, 0.18)',
+        iconBg: '#0C1E4A',
+        iconPlus: '#A3E635',
+        iconDStart: '#93C5FD',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#0C1E4A',
+        posterAccent: '#A3E635',
+        posterSub: '#BFDBFE',
+        swatches: [
+          { role: 'الياقوت', hex: '#0C1E4A' },
+          { role: 'الأساسي', hex: '#1E3A8A' },
+          { role: 'الليموني', hex: '#A3E635' },
+          { role: 'الخلفية', hex: '#F5F6F9' }
+        ]
+      },
+      {
+        id: 'aubergine',
+        category: 'modern',
+        shortLabel: '13. الباذنجاني',
+        name: '13. الباذنجاني والوردي الدافئ',
+        recommended: false,
+        verdict: 'لون رعاية أسرية وإنسانية هادئ وفريد، يكسر تماماً نمطية التطبيقات الطبية',
+        collision: {
+          tone: 'ok',
+          label: 'فصل كامل عن الأخضر والأصفر — طابع عائلي دافئ ومختلف'
+        },
+        canvas: '#FAF7F8',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#F0E8EC',
+        brandDeep: '#2D162C',
+        heroIsLight: false,
+        heroBorder: 'rgba(255, 255, 255, 0.14)',
+        heroText: '#FFFFFF',
+        heroSubtext: 'rgba(248, 232, 245, 0.84)',
+        heroEyebrow: '#F5B8A4',
+        heroDot: '#F29E85',
+        accent: '#832161',
+        accentHover: '#66184B',
+        accentSoft: '#F7EAF2',
+        accentInk: '#832161',
+        warmAccent: '#E07A5F',
+        ink: '#231522',
+        inkSecondary: '#594658',
+        inkMuted: '#786577',
+        border: 'rgba(35, 21, 34, 0.10)',
+        borderStrong: 'rgba(35, 21, 34, 0.18)',
+        iconBg: '#2D162C',
+        iconPlus: '#F29E85',
+        iconDStart: '#E9B8D7',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#2D162C',
+        posterAccent: '#F29E85',
+        posterSub: '#E5B8D4',
+        swatches: [
+          { role: 'العميق', hex: '#2D162C' },
+          { role: 'التوتي', hex: '#832161' },
+          { role: 'الدافئ', hex: '#E07A5F' },
+          { role: 'الخلفية', hex: '#FAF7F8' }
+        ]
+      },
+      {
+        id: 'daylight_navy',
+        category: 'institutional',
+        shortLabel: '14. الكحلي النهاري',
+        name: '14. الكحلي النهاري (Hero فاتح بتباين قوي)',
+        recommended: false,
+        verdict: 'لو الشباب بفضلوا Hero فاتح بدل الداكن — هنا الهيدر الكحلي والخلفية المتباينة بتمنع أي بهتان',
+        collision: {
+          tone: 'ok',
+          label: 'فصل كامل — تصميم نهاري فاتح بدون بهتان بفضل الهيدر الكحلي والتباين القوي'
+        },
+        darkHeader: true,
+        headerBg: '#0D2440',
+        heroTopBar: '#0F4C81',
+        canvas: '#E7EDF4',
+        surface: '#FFFFFF',
+        surfaceSubtle: '#D8E2EE',
+        brandDeep: '#FFFFFF',
+        heroIsLight: true,
+        heroBorder: 'rgba(13, 36, 64, 0.16)',
+        heroText: '#0D2440',
+        heroSubtext: '#3D526B',
+        heroEyebrow: '#0F4C81',
+        heroDot: '#D97706',
+        accent: '#0F4C81',
+        accentHover: '#0A375E',
+        accentSoft: '#E4EFF9',
+        accentInk: '#0F4C81',
+        warmAccent: '#D97706',
+        ink: '#0D2440',
+        inkSecondary: '#3D526B',
+        inkMuted: '#5C7088',
+        border: 'rgba(13, 36, 64, 0.12)',
+        borderStrong: 'rgba(13, 36, 64, 0.22)',
+        iconBg: '#0F4C81',
+        iconPlus: '#FBBF24',
+        iconDStart: '#93C5FD',
+        iconDEnd: '#FFFFFF',
+        posterBg: '#0D2440',
+        posterAccent: '#FBBF24',
+        posterSub: '#A8CDF0',
+        swatches: [
+          { role: 'الهيدر', hex: '#0D2440' },
+          { role: 'الأساسي', hex: '#0F4C81' },
+          { role: 'العنبري', hex: '#D97706' },
+          { role: 'الخلفية', hex: '#E7EDF4' }
+        ]
+      }
+    ];
+
+    function resolveInitialState() {
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      const matched = PRESETS.find((p) => p.id === rawHash);
+      if (matched) {
+        return { activeId: matched.id, mode: 'single', filter: 'all', viewport: 'desktop' };
+      }
+      return { activeId: 'nile', mode: 'compare', filter: 'all', viewport: 'desktop' };
+    }
+
+    let state = resolveInitialState();
+    let toastTimer = null;
+
+    function syncUrlHash() {
+      try {
+        const nextHash = state.mode === 'single' ? `#${state.activeId}` : '';
+        const target = `${window.location.pathname}${window.location.search}${nextHash}`;
+        if (window.location.hash !== nextHash) {
+          window.history.replaceState(null, '', target);
+        }
+      } catch (e) {
+        // Ignore history restrictions in sandboxed viewers
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('copy-toast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.opacity = '0';
+      }, 1900);
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {
+        // Ignore clipboard fallback error
+      }
+    }
+
+    function copyString(text, toastMsg) {
+      const done = () => showToast(toastMsg);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    function copyHex(hex) {
+      copyString(hex, `تم النسخ: ${hex}`);
+    }
+
+    function copyVote(p) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const text = `تصويتي لهوية دواك بلس: ${p.name} — ${base}#${p.id}`;
+      copyString(text, 'تم نسخ التصويت والرابط');
+    }
+
+    function renderBrandMarkSvg(p, uid, pxSize) {
+      const gradId = `dp-grad-${uid}`;
+      const plusId = `dp-plus-${uid}`;
+      const dId = `dp-d-${uid}`;
+      return `
+        <svg viewBox="0 0 200 200" width="${pxSize}" height="${pxSize}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:block;flex-shrink:0;">
+          <rect width="200" height="200" rx="46" fill="${p.iconBg}" />
+          <g transform="translate(26, 26) scale(0.74)">
+            <defs>
+              <linearGradient id="${gradId}" x1="72" y1="72" x2="122" y2="122" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="${p.iconDStart}" />
+                <stop offset="46%" stop-color="${p.iconDEnd}" />
+                <stop offset="100%" stop-color="${p.iconDEnd}" />
+              </linearGradient>
+              <clipPath id="${plusId}">
+                <polygon points="0,0 143.5,0 0,143.5" />
+              </clipPath>
+              <clipPath id="${dId}">
+                <polygon points="152.5,0 200,0 200,200 0,200 0,152.5" />
+              </clipPath>
+            </defs>
+            <g transform="translate(0, 8)">
+              <g clip-path="url(#${plusId})">
+                <rect x="56" y="4" width="28" height="96" rx="14" fill="${p.iconPlus}" />
+                <rect x="22" y="36" width="96" height="28" rx="14" fill="${p.iconPlus}" />
+              </g>
+              <path
+                d="M 56 36 L 104 36 A 70 70 0 0 1 104 176 L 56 176 Z M 84 64 L 104 64 A 42 42 0 0 1 104 148 L 84 148 Z"
+                fill="url(#${gradId})"
+                fill-rule="evenodd"
+                clip-path="url(#${dId})"
+              />
+            </g>
+          </g>
+        </svg>
+      `;
+    }
+
+    function collisionPillHtml(collision) {
+      let style = '';
+      if (collision.tone === 'ok') {
+        style = 'background:#EAF5F0;color:#157A54;border:1px solid rgba(21,122,84,0.22);';
+      } else if (collision.tone === 'warn') {
+        style = 'background:#FCECEB;color:#B42318;border:1px solid rgba(180,35,24,0.22);';
+      } else {
+        style = 'background:#FDF4E3;color:#A15C07;border:1px solid rgba(161,92,7,0.24);';
+      }
+      return `<span class="pill" style="${style}">
+        <span style="width:7px;height:7px;border-radius:9999px;background:currentColor;display:inline-block;flex-shrink:0;"></span>
+        <span>${collision.label}</span>
+      </span>`;
+    }
+
+    function renderIcon(name, strokeColor, size = 16) {
+      const s = `width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${strokeColor}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"`;
+      if (name === 'search') {
+        return `<svg ${s}><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`;
+      }
+      if (name === 'scan') {
+        return `<svg ${s}><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 7v10"/><path d="M12 7v10"/><path d="M16 7v10"/></svg>`;
+      }
+      if (name === 'phone') {
+        return `<svg ${s}><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`;
+      }
+      if (name === 'wa') {
+        return `<svg ${s}><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>`;
+      }
+      if (name === 'pin') {
+        return `<svg ${s}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`;
+      }
+      if (name === 'ext') {
+        return `<svg ${s}><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`;
+      }
+      if (name === 'snow') {
+        return `<svg ${s}><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>`;
+      }
+      if (name === 'shield') {
+        return `<svg ${s}><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>`;
+      }
+      if (name === 'heart') {
+        return `<svg ${s}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`;
+      }
+      if (name === 'share') {
+        return `<svg ${s}><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>`;
+      }
+      return '';
+    }
+
+    function renderControls() {
+      const filtersEl = document.getElementById('category-filters');
+      const tabsEl = document.getElementById('palette-tabs');
+
+      filtersEl.classList.toggle('hidden', state.mode !== 'compare');
+      tabsEl.classList.toggle('hidden', state.mode !== 'single');
+
+      filtersEl.innerHTML = Object.keys(CATEGORY_LABELS).map((key) => {
+        const active = state.filter === key;
+        return `<button type="button" data-filter="${key}" class="filter-pill ${active ? 'is-active' : ''}">${CATEGORY_LABELS[key]}</button>`;
+      }).join('');
+
+      filtersEl.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.getAttribute('data-filter');
+          render();
+        });
+      });
+
+      tabsEl.innerHTML = PRESETS.map((p) => {
+        const active = p.id === state.activeId && state.mode === 'single';
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-preset-id="${p.id}"
+            class="palette-tab ${active ? 'is-active' : ''}"
+          >
+            <span class="dual-dots">
+              <span class="dot-sm" style="background:${p.darkHeader ? p.headerBg : (p.heroIsLight ? p.accent : p.brandDeep)};border:1px solid rgba(255,255,255,0.45);"></span>
+              <span class="dot-sm" style="background:${p.id === 'current' ? '#E8F3EF' : p.warmAccent};margin-inline-start:-4px;border:1px solid rgba(255,255,255,0.7);"></span>
+            </span>
+            <span>${p.shortLabel}</span>
+            ${p.recommended ? '<span class="rec-tag">المرشح</span>' : ''}
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('[data-preset-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeId = btn.getAttribute('data-preset-id');
+          state.mode = 'single';
+          render();
+        });
+      });
+
+      const activeTab = tabsEl.querySelector('.palette-tab.is-active');
+      if (activeTab && typeof activeTab.scrollIntoView === 'function') {
+        activeTab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      const singleBtn = document.getElementById('btn-mode-single');
+      const compareBtn = document.getElementById('btn-mode-compare');
+      const vpWrap = document.getElementById('viewport-toggle-wrap');
+      const vpDesktop = document.getElementById('btn-vp-desktop');
+      const vpMobile = document.getElementById('btn-vp-mobile');
+
+      singleBtn.classList.toggle('is-active', state.mode === 'single');
+      compareBtn.classList.toggle('is-active', state.mode === 'compare');
+      vpWrap.classList.toggle('hidden', state.mode === 'compare');
+
+      vpDesktop.classList.toggle('is-active', state.viewport === 'desktop');
+      vpMobile.classList.toggle('is-active', state.viewport === 'mobile');
+    }
+
+    function stepPreset(delta) {
+      const idx = PRESETS.findIndex((p) => p.id === state.activeId);
+      const safeIdx = idx === -1 ? 0 : idx;
+      const nextIdx = (safeIdx + delta + PRESETS.length) % PRESETS.length;
+      state.activeId = PRESETS[nextIdx].id;
+      state.mode = 'single';
+      render();
+    }
+
+    function renderSinglePreview(p) {
+      const currentIdx = PRESETS.findIndex((item) => item.id === p.id);
+      const decisionBar = document.getElementById('decision-bar');
+      decisionBar.innerHTML = `
+        <div class="decision-top">
+          <div class="stack-xs" style="min-width:0;">
+            <div class="decision-heading-row">
+              <h2 class="arabic-heading decision-title">${p.name}</h2>
+              ${p.recommended ? '<span class="rec-badge">المقترح الأقوى</span>' : ''}
+              <span class="cat-tag">${CATEGORY_TAG[p.category] || ''}</span>
+              ${collisionPillHtml(p.collision)}
+            </div>
+            <p class="studio-sub">${p.verdict}</p>
+          </div>
+          <div class="swatches-wrap">
+            ${p.swatches.map((s) => `
+              <button type="button" data-copy-hex="${s.hex}" class="swatch-btn" title="اضغط لنسخ الكود اللوني">
+                <span style="width:16px;height:16px;border-radius:6px;background:${s.hex};border:1px solid rgba(128,128,128,0.28);display:inline-block;flex-shrink:0;"></span>
+                <span style="color:var(--studio-muted);">${s.role}</span>
+                <bdi dir="ltr" class="font-mono-num" style="font-weight:500;color:var(--studio-ink);">${s.hex}</bdi>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="decision-actions">
+          <div class="row-wrap">
+            <button type="button" id="btn-prev-preset" class="action-btn">السابق</button>
+            <span class="font-mono-num" style="font-size:12px;color:var(--studio-muted);padding:0 4px;">
+              <bdi dir="ltr">${currentIdx + 1} / ${PRESETS.length}</bdi>
+            </span>
+            <button type="button" id="btn-next-preset" class="action-btn">التالي</button>
+          </div>
+          <button type="button" id="btn-copy-vote" class="action-btn action-btn-primary">
+            ${renderIcon('share', '#FFFFFF', 14)}
+            <span>نسخ تصويتي لواتساب</span>
+          </button>
+        </div>
+      `;
+
+      decisionBar.querySelectorAll('[data-copy-hex]').forEach((btn) => {
+        btn.addEventListener('click', () => copyHex(btn.getAttribute('data-copy-hex')));
+      });
+
+      document.getElementById('btn-prev-preset').addEventListener('click', () => stepPreset(-1));
+      document.getElementById('btn-next-preset').addEventListener('click', () => stepPreset(1));
+      document.getElementById('btn-copy-vote').addEventListener('click', () => copyVote(p));
+
+      const isMobile = state.viewport === 'mobile';
+      const dk = isMobile ? '' : 'is-desktop';
+      const shell = document.getElementById('preview-shell');
+      shell.style.width = isMobile ? '390px' : '100%';
+      shell.style.backgroundColor = p.canvas;
+
+      const stage = document.getElementById('preview-stage');
+      stage.style.backgroundColor = p.canvas;
+      stage.style.color = p.ink;
+
+      const isDarkHdr = Boolean(p.darkHeader);
+      const headerBg = isDarkHdr ? p.headerBg : p.surface;
+      const headerBorder = isDarkHdr ? 'rgba(255,255,255,0.12)' : p.border;
+      const headerBrandText = isDarkHdr ? '#FFFFFF' : p.ink;
+      const headerLinkText = isDarkHdr ? 'rgba(255,255,255,0.78)' : p.inkSecondary;
+      const headerActiveLink = isDarkHdr ? '#FBBF24' : p.accentInk;
+      const headerLangBorder = isDarkHdr ? 'rgba(255,255,255,0.25)' : p.borderStrong;
+      const headerLangText = isDarkHdr ? '#FFFFFF' : p.inkSecondary;
+      const headerLoginBg = isDarkHdr ? '#FFFFFF' : p.accent;
+      const headerLoginText = isDarkHdr ? p.headerBg : '#FFFFFF';
+
+      const heroTopBarColor = !p.heroIsLight ? p.warmAccent : (p.heroTopBar || '');
+      const heroPreviewCardBg = p.heroIsLight ? (isDarkHdr ? '#F4F7FB' : p.surface) : 'rgba(255,255,255,0.06)';
+      const heroPreviewCardBorder = p.heroIsLight ? p.border : 'rgba(255,255,255,0.14)';
+      const heroPreviewText = p.heroIsLight ? p.ink : '#FFFFFF';
+      const heroPreviewMuted = p.heroIsLight ? p.inkMuted : 'rgba(255,255,255,0.72)';
+      const heroPreviewDivider = p.heroIsLight ? p.border : 'rgba(255,255,255,0.10)';
+      const hero72hPillStyle = p.heroIsLight
+        ? `background:${p.accentSoft};color:${p.accentInk};`
+        : `background:rgba(255,255,255,0.12);color:#FFFFFF;`;
+
+      const rowBadge = (dot, bg, text, label) => `
+        <span class="pill" style="flex-shrink:0;padding:2px 10px;background:${bg};color:${text};">
+          <span style="width:7px;height:7px;border-radius:9999px;background:${dot};display:inline-block;flex-shrink:0;"></span>
+          <span>${label}</span>
+        </span>
+      `;
+
+      stage.innerHTML = `
+        <!-- Simulated Site Header -->
+        <div class="sim-header" style="background:${headerBg};border-bottom:1px solid ${headerBorder};">
+          <div style="display:flex;align-items:center;gap:24px;min-width:0;">
+            <div style="display:inline-flex;align-items:center;gap:10px;flex-shrink:0;">
+              <div style="border-radius:8px;overflow:hidden;">${renderBrandMarkSvg(p, 'hdr', 30)}</div>
+              <span style="font-size:16px;font-weight:600;color:${headerBrandText};">دواك بلس</span>
+            </div>
+            <div class="sim-nav-links ${dk}" style="color:${headerLinkText};">
+              <span style="color:${headerActiveLink};">البحث عن دواء</span>
+              <span>عن المنصة</span>
+              <span>انضم كصيدلية</span>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;font-size:12px;font-weight:500;">
+            <span style="border:1px solid ${headerLangBorder};border-radius:8px;padding:5px 10px;color:${headerLangText};">English</span>
+            <span style="background:${headerLoginBg};color:${headerLoginText};border-radius:8px;padding:5px 12px;">دخول</span>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div style="padding:${isMobile ? '14px' : '20px'};" class="stack-xl">
+          <!-- Hero Section -->
+          <section style="background:${p.brandDeep};border:1px solid ${p.heroBorder};border-radius:18px;padding:${isMobile ? '18px' : '26px'};color:${p.heroText};position:relative;overflow:hidden;">
+            ${heroTopBarColor ? `<div style="position:absolute;top:0;inset-inline-start:0;inset-inline-end:0;height:3px;background:${heroTopBarColor};"></div>` : ''}
+            <div class="sim-hero-grid ${dk}">
+              <div class="stack-lg">
+                <div class="stack-sm">
+                  <p style="margin:0;display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:${p.heroEyebrow};">
+                    <span style="width:8px;height:8px;border-radius:9999px;background:${p.heroDot};display:inline-block;"></span>
+                    <span>دليل توفر الأدوية في السودان</span>
+                  </p>
+                  <h3 class="arabic-heading" style="font-size:${isMobile ? '22px' : '28px'};font-weight:600;color:${p.heroText};">
+                    اعرف دواك موجود وين قبل المشوار
+                  </h3>
+                  <p style="margin:0;font-size:14px;color:${p.heroSubtext};max-width:520px;">
+                    ابحث بالاسم التجاري أو المادة الفعالة أو امسح باركود العلبة للوصول لأقرب صيدلية أكدت التوفر خلال آخر <bdi dir="ltr">72</bdi> ساعة.
+                  </p>
+                </div>
+
+                <!-- Floating Search Box -->
+                <div style="background:${p.surface};border:1px solid ${p.heroIsLight ? p.borderStrong : 'rgba(255,255,255,0.22)'};border-radius:14px;padding:10px;">
+                  <div class="sim-search-form ${dk}">
+                    <div style="flex:1;display:flex;align-items:center;gap:8px;background:${isDarkHdr ? '#F4F7FB' : p.canvas};border:1px solid ${p.borderStrong};border-radius:10px;padding:0 12px;height:42px;min-width:0;">
+                      ${renderIcon('search', p.inkMuted, 16)}
+                      <span style="font-size:13px;color:${p.inkMuted};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">أنسولين لانتوس أو ميتفورمين</span>
+                    </div>
+                    <div style="display:flex;gap:8px;flex-shrink:0;">
+                      <button type="button" style="height:42px;padding:0 20px;border-radius:10px;background:${p.accent};color:#FFFFFF;font-size:13px;font-weight:500;border:none;cursor:pointer;flex:1;">بحث</button>
+                      <button type="button" style="height:42px;padding:0 14px;border-radius:10px;background:${p.surface};color:${p.ink};border:1px solid ${p.borderStrong};font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                        ${renderIcon('scan', p.ink, 15)}
+                        <span>الباركود</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row-wrap" style="font-size:12px;color:${p.heroSubtext};column-gap:12px;row-gap:4px;">
+                  <span>صيدليات مرخصة فقط</span>
+                  <span>•</span>
+                  <span>تحديث حي كل <bdi dir="ltr">72</bdi> ساعة</span>
+                  <span>•</span>
+                  <span>بحث مجاني بدون تسجيل</span>
+                </div>
+              </div>
+
+              <!-- Live Freshness Preview Card -->
+              <div>
+                <div style="background:${heroPreviewCardBg};border:1px solid ${heroPreviewCardBorder};border-radius:16px;padding:16px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid ${heroPreviewDivider};">
+                    <div>
+                      <p style="margin:0;font-size:12px;color:${heroPreviewMuted};">مؤشر الحداثة</p>
+                      <p style="margin:0;font-size:14px;font-weight:600;color:${heroPreviewText};">حالات التوفر الموثقة</p>
+                    </div>
+                    <span class="font-mono-num" style="border-radius:7px;padding:3px 8px;font-size:12px;font-weight:600;${hero72hPillStyle}">
+                      <bdi dir="ltr">72h</bdi>
+                    </span>
+                  </div>
+
+                  <div style="margin-top:4px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid ${heroPreviewDivider};">
+                      <div>
+                        <p style="margin:0;font-size:13px;font-weight:500;color:${heroPreviewText};">مؤشر أخضر — تحديث حديث</p>
+                        <p style="margin:0;font-size:12px;color:${heroPreviewMuted};">أقل من 24 ساعة</p>
+                      </div>
+                      ${rowBadge(FRESHNESS_COLORS.green.dot, FRESHNESS_COLORS.green.bg, FRESHNESS_COLORS.green.text, 'حديث')}
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid ${heroPreviewDivider};">
+                      <div>
+                        <p style="margin:0;font-size:13px;font-weight:500;color:${heroPreviewText};">مؤشر أصفر — يُفضل الاتصال</p>
+                        <p style="margin:0;font-size:12px;color:${heroPreviewMuted};">بين 24 و 48 ساعة</p>
+                      </div>
+                      ${rowBadge(FRESHNESS_COLORS.amber.dot, FRESHNESS_COLORS.amber.bg, FRESHNESS_COLORS.amber.text, '24–48 س')}
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0 4px;">
+                      <div>
+                        <p style="margin:0;font-size:13px;font-weight:500;color:${heroPreviewText};">مؤشر أحمر — قارب الانتهاء</p>
+                        <p style="margin:0;font-size:12px;color:${heroPreviewMuted};">بين 48 و 72 ساعة</p>
+                      </div>
+                      ${rowBadge(FRESHNESS_COLORS.red.dot, FRESHNESS_COLORS.red.bg, FRESHNESS_COLORS.red.text, '48–72 س')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Search Results Preview -->
+          <section class="stack-sm">
+            <div class="row-between">
+              <p style="margin:0;font-size:12px;font-weight:600;color:${p.ink};">
+                معاينة نتائج البحث: أنسولين لانتوس <bdi dir="ltr" class="font-mono-num" style="color:${p.inkMuted};font-weight:400;">100 U/ml</bdi>
+              </p>
+              <span style="font-size:12px;color:${p.inkMuted};">لاحظ وضوح الفرق بين زر الاتصال وشارات التوفر</span>
+            </div>
+
+            <div class="sim-cards-grid ${dk}">
+              <!-- Pharmacy Card 1 -->
+              <article style="background:${p.surface};border:1px solid ${p.border};border-radius:14px;padding:16px;" class="stack-md">
+                <div class="row-start-between">
+                  <div class="stack-xs" style="min-width:0;">
+                    <div class="row-wrap" style="gap:6px;">
+                      <h4 style="margin:0;font-size:15px;font-weight:600;color:${p.ink};">صيدلية الأمل</h4>
+                      <span class="tag" style="background:#EBF5FA;color:#0B5E8A;">
+                        ${renderIcon('snow', '#0B5E8A', 12)}
+                        <span>سلسلة تبريد</span>
+                      </span>
+                      <span class="tag" style="background:#EAF5F0;color:#157A54;">
+                        ${renderIcon('shield', '#157A54', 12)}
+                        <span>موثوقة</span>
+                      </span>
+                    </div>
+                    <p style="margin:0;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:${p.inkSecondary};">
+                      ${renderIcon('pin', p.inkMuted, 13)}
+                      <span>الرياض — شارع المشتل، قرب صيدلية مكة</span>
+                    </p>
+                    <div class="row-wrap" style="gap:6px;">
+                      <span class="tag" style="background:${p.canvas};border:1px solid ${p.border};color:${p.inkSecondary};">بنكك</span>
+                      <span class="tag" style="background:${p.canvas};border:1px solid ${p.border};color:${p.inkSecondary};">كاش</span>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
+                    <span class="tag" style="background:${FRESHNESS_COLORS.green.bg};color:${FRESHNESS_COLORS.green.text};gap:6px;">
+                      <span style="width:7px;height:7px;border-radius:9999px;background:${FRESHNESS_COLORS.green.dot};display:inline-block;"></span>
+                      <span>منذ 3 ساعات</span>
+                    </span>
+                    <span class="font-mono-num" style="font-size:12px;color:${p.inkMuted};">1.4 كم</span>
+                  </div>
+                </div>
+
+                <div class="row-wrap" style="padding-top:2px;">
+                  <span style="display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:0 14px;height:36px;background:${p.accent};color:#FFFFFF;font-size:12px;font-weight:500;">
+                    ${renderIcon('phone', '#FFFFFF', 14)}
+                    <span>اتصال</span>
+                  </span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:0 14px;height:36px;background:${p.surface};border:1px solid ${p.borderStrong};color:${p.ink};font-size:12px;font-weight:500;">
+                    ${renderIcon('wa', p.inkSecondary, 14)}
+                    <span>واتساب</span>
+                  </span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:0 12px;height:36px;background:${p.surface};border:1px solid ${p.borderStrong};color:${p.inkSecondary};font-size:12px;font-weight:500;">
+                    ${renderIcon('ext', p.inkSecondary, 14)}
+                    <span>الاتجاهات</span>
+                  </span>
+                </div>
+              </article>
+
+              <!-- Pharmacy Card 2 -->
+              <article style="background:${p.surface};border:1px solid ${p.border};border-radius:14px;padding:16px;" class="stack-md">
+                <div class="row-start-between">
+                  <div class="stack-xs" style="min-width:0;">
+                    <div class="row-wrap" style="gap:6px;">
+                      <h4 style="margin:0;font-size:15px;font-weight:600;color:${p.ink};">صيدلية الشفاء</h4>
+                      <span class="tag" style="background:${p.accentSoft};color:${p.accentInk};">
+                        ${renderIcon('heart', p.accentInk, 12)}
+                        <span>غرفة طوارئ</span>
+                      </span>
+                    </div>
+                    <p style="margin:0;display:inline-flex;align-items:center;gap:4px;font-size:12px;color:${p.inkSecondary};">
+                      ${renderIcon('pin', p.inkMuted, 13)}
+                      <span>بحري — الصافية، جوار الميدان</span>
+                    </p>
+                    <div class="row-wrap" style="gap:6px;">
+                      <span class="tag" style="background:${p.canvas};border:1px solid ${p.border};color:${p.inkSecondary};">بنكك</span>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;">
+                    <span class="tag" style="background:${FRESHNESS_COLORS.amber.bg};color:${FRESHNESS_COLORS.amber.text};gap:6px;">
+                      <span style="width:7px;height:7px;border-radius:9999px;background:${FRESHNESS_COLORS.amber.dot};display:inline-block;"></span>
+                      <span>منذ 31 ساعة</span>
+                    </span>
+                    <span class="font-mono-num" style="font-size:12px;color:${p.inkMuted};">3.8 كم</span>
+                  </div>
+                </div>
+
+                <div class="row-wrap" style="padding-top:2px;">
+                  <span style="display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:0 14px;height:36px;background:${p.accent};color:#FFFFFF;font-size:12px;font-weight:500;">
+                    ${renderIcon('phone', '#FFFFFF', 14)}
+                    <span>اتصال</span>
+                  </span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:0 14px;height:36px;background:${p.surface};border:1px solid ${p.borderStrong};color:${p.ink};font-size:12px;font-weight:500;">
+                    ${renderIcon('wa', p.inkSecondary, 14)}
+                    <span>واتساب</span>
+                  </span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;border-radius:10px;padding:0 12px;height:36px;background:${p.surface};border:1px solid ${p.borderStrong};color:${p.inkSecondary};font-size:12px;font-weight:500;">
+                    ${renderIcon('ext', p.inkSecondary, 14)}
+                    <span>الاتجاهات</span>
+                  </span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Brand Assets Strip -->
+          <section class="sim-assets-grid ${dk}">
+            <!-- App Icon Tile -->
+            <div style="background:${p.surface};border:1px solid ${p.border};border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;">
+              <div style="border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,0.12);overflow:hidden;">
+                ${renderBrandMarkSvg(p, 'tile', 84)}
+              </div>
+              <div>
+                <p style="margin:0;font-size:13px;font-weight:600;color:${p.ink};">أيقونة التطبيق</p>
+                <p style="margin:0;font-size:12px;color:${p.inkMuted};">شاشة الموبايل</p>
+              </div>
+            </div>
+
+            <!-- WhatsApp Status Poster Preview -->
+            <div style="background:${p.posterBg};border:1px solid ${p.border};border-radius:14px;padding:16px;color:#FFFFFF;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div class="stack-sm">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,0.14);">
+                  <span class="font-mono-num" style="font-size:12px;font-weight:600;color:${p.posterSub};"><bdi dir="ltr">DWAK PLUS</bdi> · دواك بلس</span>
+                  <span style="border-radius:5px;padding:2px 6px;font-size:11px;background:rgba(255,255,255,0.10);color:rgba(255,255,255,0.88);">حالة واتساب</span>
+                </div>
+                <p style="margin:0;font-size:12px;font-weight:600;color:${p.posterAccent};">متوفر اليوم في الصيدلية</p>
+                <p class="arabic-heading" style="font-size:16px;font-weight:600;color:#FFFFFF;">صيدلية الأمل — الرياض</p>
+                <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:8px 10px;" class="stack-xs">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+                    <span style="width:7px;height:7px;border-radius:9999px;background:${p.posterAccent};flex-shrink:0;"></span>
+                    <span>أنسولين لانتوس · قلم 100 وحدة</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;font-size:12px;border-top:1px solid rgba(255,255,255,0.10);padding-top:6px;">
+                    <span style="width:7px;height:7px;border-radius:9999px;background:${p.posterAccent};flex-shrink:0;"></span>
+                    <span>أملوديبين 5 ملجم · حبوب</span>
+                  </div>
+                </div>
+              </div>
+              <p class="font-mono-num" style="margin:0;font-size:12px;color:${p.posterAccent};"><bdi dir="ltr">dwakplus.com/ar/p/alamal</bdi></p>
+            </div>
+
+            <!-- Pharmacist Fast-Scan Strip -->
+            <div style="background:${p.surface};border:1px solid ${p.border};border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div class="stack-xs">
+                <p style="margin:0;font-size:12px;font-weight:500;color:${p.inkMuted};">بوابة الصيدلي</p>
+                <p style="margin:0;font-size:15px;font-weight:600;color:${p.ink};">المسح السريع للباركود</p>
+                <p style="margin:0;font-size:12px;color:${p.inkSecondary};">يعمل مع ضعف الشبكة ومزامنة فورية للعلب الممسوحة.</p>
+              </div>
+              <div class="stack-sm">
+                <div style="display:inline-flex;width:100%;align-items:center;justify-content:center;gap:8px;border-radius:10px;height:38px;background:${p.accent};color:#FFFFFF;font-size:12px;font-weight:500;">
+                  ${renderIcon('scan', '#FFFFFF', 15)}
+                  <span>تشغيل الكاميرا للمسح</span>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:8px;padding:8px 12px;font-size:12px;background:${p.canvas};border:1px solid ${p.border};color:${p.ink};">
+                  <span>تم تأكيد التوفر</span>
+                  <span style="font-weight:600;color:${p.accentInk};">تراجع (5 ث)</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderCompareView() {
+      const container = document.getElementById('compare-view');
+      const visiblePresets = state.filter === 'all'
+        ? PRESETS
+        : PRESETS.filter((p) => p.category === state.filter);
+
+      container.innerHTML = visiblePresets.map((p) => {
+        const isDarkHdr = Boolean(p.darkHeader);
+        const topBarColor = !p.heroIsLight ? p.warmAccent : (p.heroTopBar || '');
+        return `
+          <article class="compare-card">
+            <div style="display:flex;height:8px;width:100%;">
+              <div style="flex:3;background:${isDarkHdr ? p.headerBg : p.brandDeep};"></div>
+              <div style="flex:2;background:${p.accent};"></div>
+              <div style="flex:1.2;background:${p.id === 'current' ? p.accentSoft : p.warmAccent};"></div>
+              <div style="flex:1.2;background:${p.canvas};"></div>
+            </div>
+
+            <div style="flex:1;padding:16px;" class="stack-md">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <div style="border-radius:8px;overflow:hidden;flex-shrink:0;">${renderBrandMarkSvg(p, `cmp-${p.id}`, 34)}</div>
+                <div style="min-width:0;">
+                  <h3 style="margin:0;font-size:14px;font-weight:600;color:var(--studio-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</h3>
+                  <div class="row-wrap" style="gap:5px;margin-top:2px;">
+                    <span class="cat-tag">${CATEGORY_TAG[p.category] || ''}</span>
+                    ${p.recommended ? '<span class="rec-badge">المقترح الأقوى</span>' : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:${p.canvas};border:1px solid ${p.border};border-radius:12px;overflow:hidden;">
+                ${isDarkHdr ? `
+                  <div style="background:${p.headerBg};padding:6px 10px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#FFFFFF;">
+                    <span style="font-weight:600;">دواك بلس</span>
+                    <span style="color:#FBBF24;">دخول</span>
+                  </div>
+                ` : ''}
+                <div style="padding:10px;" class="stack-sm">
+                  <div style="background:${p.brandDeep};border:1px solid ${p.heroBorder};border-radius:10px;padding:12px;position:relative;overflow:hidden;">
+                    ${topBarColor ? `<div style="position:absolute;top:0;inset-inline-start:0;inset-inline-end:0;height:2.5px;background:${topBarColor};"></div>` : ''}
+                    <p style="margin:0;font-size:13px;font-weight:600;color:${p.heroText};">اعرف دواك موجود وين</p>
+                    <p style="margin:2px 0 8px;font-size:12px;color:${p.heroSubtext};">تحديث كل <bdi dir="ltr">72</bdi> ساعة</p>
+                    <div class="row-wrap" style="gap:6px;">
+                      <span style="border-radius:8px;padding:4px 12px;font-size:12px;font-weight:500;background:${p.accent};color:#FFFFFF;">بحث عن دواء</span>
+                      <span class="pill" style="padding:2px 8px;background:${FRESHNESS_COLORS.green.bg};color:${FRESHNESS_COLORS.green.text};">
+                        <span style="width:6px;height:6px;border-radius:9999px;background:${FRESHNESS_COLORS.green.dot};"></span>
+                        <span>حديث</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:8px;padding:8px 10px;background:${p.surface};border:1px solid ${p.border};">
+                    <span style="font-size:12px;font-weight:600;color:${p.ink};">صيدلية الأمل</span>
+                    <span style="border-radius:6px;padding:2px 8px;font-size:12px;font-weight:500;background:${p.accent};color:#FFFFFF;">اتصال</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>${collisionPillHtml(p.collision)}</div>
+              <p class="studio-sub">${p.verdict}</p>
+            </div>
+
+            <div style="border-top:1px solid var(--studio-border);padding:12px;display:flex;gap:8px;">
+              <button type="button" data-open-preset="${p.id}" class="compare-open-btn" style="flex:1;">
+                افتح المعاينة الكاملة
+              </button>
+              <button type="button" data-vote-preset="${p.id}" class="action-btn" title="نسخ تصويتي لواتساب" aria-label="نسخ تصويتي لواتساب">
+                ${renderIcon('share', '#111827', 14)}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-open-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeId = btn.getAttribute('data-open-preset');
+          state.mode = 'single';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      container.querySelectorAll('[data-vote-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-vote-preset');
+          const preset = PRESETS.find((item) => item.id === targetId);
+          if (preset) copyVote(preset);
+        });
+      });
+    }
+
+    function render() {
+      syncUrlHash();
+      renderControls();
+      const singleEl = document.getElementById('single-view');
+      const compareEl = document.getElementById('compare-view');
+
+      if (state.mode === 'single') {
+        singleEl.classList.remove('hidden');
+        compareEl.classList.add('hidden');
+        const activePreset = PRESETS.find((p) => p.id === state.activeId) || PRESETS[1];
+        renderSinglePreview(activePreset);
+      } else {
+        singleEl.classList.add('hidden');
+        compareEl.classList.remove('hidden');
+        renderCompareView();
+      }
+    }
+
+    document.getElementById('btn-mode-single').addEventListener('click', () => {
+      state.mode = 'single';
+      render();
+    });
+
+    document.getElementById('btn-mode-compare').addEventListener('click', () => {
+      state.mode = 'compare';
+      render();
+    });
+
+    document.getElementById('btn-vp-desktop').addEventListener('click', () => {
+      state.viewport = 'desktop';
+      render();
+    });
+
+    document.getElementById('btn-vp-mobile').addEventListener('click', () => {
+      state.viewport = 'mobile';
+      render();
+    });
+
+    window.addEventListener('hashchange', () => {
+      const rawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      const matched = PRESETS.find((p) => p.id === rawHash);
+      if (matched) {
+        state.activeId = matched.id;
+        state.mode = 'single';
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
